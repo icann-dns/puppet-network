@@ -1,5 +1,6 @@
 # @summary We use this to merge configs vlan configs under the parent interface
 # @param interfaces The interfaces hash from the main network class
+# @return A hash with VLAN configurations merged under their parent interfaces
 # @example { eth.10: { addr4 => '192.0.2.1'} } would merge into { eth: { vlans => { 10: { addr4 => '192.0.2.1' } } } }
 function network::vlan_merge (
   Hash[String[1],Network::Interface] $interfaces = {},

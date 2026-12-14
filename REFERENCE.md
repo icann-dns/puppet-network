@@ -23,7 +23,7 @@
 
 * [`get_addresses`](#get_addresses)
 * [`network::get_addresses`](#network--get_addresses)
-* [`network::interface_config`](#network--interface_config)
+* [`network::interface_config`](#network--interface_config): Generates network interface configuration
 * [`network::vlan_merge`](#network--vlan_merge): We use this to merge configs vlan configs under the parent interface
 
 ### Data types
@@ -476,31 +476,31 @@ Data type: `Optional[String]`
 
 Type: Puppet Language
 
-The network::interface_config function.
+Generates network interface configuration
 
 #### `network::interface_config(String $iface, Network::Interface $config, String $file_prefix = '50-static')`
 
 The network::interface_config function.
 
-Returns: `Hash`
+Returns: `Hash` A hash containing the interface and profile configuration
 
 ##### `iface`
 
 Data type: `String`
 
-
+The name of the network interface
 
 ##### `config`
 
 Data type: `Network::Interface`
 
-
+The network interface configuration
 
 ##### `file_prefix`
 
 Data type: `String`
 
-
+The prefix for the configuration file name (default: '50-static')
 
 ### <a name="network--vlan_merge"></a>`network::vlan_merge`
 
