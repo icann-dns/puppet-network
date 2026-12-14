@@ -102,4 +102,37 @@ describe 'network::interface_config' do
       },
     )
   end
+
+  it 'disables LinkLocalAddressing' do
+    is_expected.to run.with_params(
+      'eth1',
+      {
+        'addr4' => '198.51.100.2/24',
+        'link_local_addressing' => false,
+      },
+    ).and_return(
+      {
+        'interface' => {
+          'filename' => '50-static-eth1',
+          'network' => {
+            'Match' => {
+              'Name' => 'eth1',
+            },
+            'Network' => {
+              'Address' => ['198.51.100.2/24'],
+              'DNS' => [],
+              'VLAN' => [],
+              'IPv6AcceptRA' => 'no',
+              'LinkLocalAddressing' => 'no',
+            },
+          },
+        },
+        'profile' => {
+          'Network' => {
+            'Gateway' => [],
+          },
+        },
+      },
+    )
+  end
 end
