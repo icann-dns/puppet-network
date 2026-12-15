@@ -41,7 +41,7 @@ Used to configure networking for linux and freebsd hosts
 
 #### Examples
 
-##### 
+#####
 
 ```puppet
 class { 'network':
@@ -587,4 +587,3 @@ Struct[{
     link_local_addressing => Optional[Variant[Boolean, Enum['yes', 'no', 'ipv4', 'ipv6']]]
   }]
 ```
-
