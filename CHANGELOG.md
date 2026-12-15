@@ -1,4 +1,7 @@
-## 2026-09-09
+## 2026-09-09 v1.1.0
+* Add LinkLocalAddressing toggle
+
+## 2026-09-09 v1.0.0
 * Reject RA's in systemd-networkd
 
 ## 2026-08-24 0.9.5
