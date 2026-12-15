@@ -23,7 +23,7 @@
 
 * [`get_addresses`](#get_addresses)
 * [`network::get_addresses`](#network--get_addresses)
-* [`network::interface_config`](#network--interface_config)
+* [`network::interface_config`](#network--interface_config): Generates network interface configuration
 * [`network::vlan_merge`](#network--vlan_merge): We use this to merge configs vlan configs under the parent interface
 
 ### Data types
@@ -41,7 +41,7 @@ Used to configure networking for linux and freebsd hosts
 
 #### Examples
 
-##### 
+#####
 
 ```puppet
 class { 'network':
@@ -476,31 +476,31 @@ Data type: `Optional[String]`
 
 Type: Puppet Language
 
-The network::interface_config function.
+Generates network interface configuration
 
 #### `network::interface_config(String $iface, Network::Interface $config, String $file_prefix = '50-static')`
 
 The network::interface_config function.
 
-Returns: `Hash`
+Returns: `Hash` A hash containing the interface and profile configuration
 
 ##### `iface`
 
 Data type: `String`
 
-
+The name of the network interface
 
 ##### `config`
 
 Data type: `Network::Interface`
 
-
+The network interface configuration
 
 ##### `file_prefix`
 
 Data type: `String`
 
-
+The prefix for the configuration file name (default: '50-static')
 
 ### <a name="network--vlan_merge"></a>`network::vlan_merge`
 
@@ -520,7 +520,7 @@ We use this to merge configs vlan configs under the parent interface
 
 The network::vlan_merge function.
 
-Returns: `Any`
+Returns: `Any` A hash with VLAN configurations merged under their parent interfaces
 
 ##### Examples
 
@@ -558,14 +558,15 @@ Alias of
 
 ```puppet
 Struct[{
-    addr4           => Optional[Variant[Stdlib::IP::Address::V4::CIDR, Array[Stdlib::IP::Address::V4::CIDR]]],
-    addr6           => Optional[Variant[Stdlib::IP::Address::V6::CIDR, Array[Stdlib::IP::Address::V6::CIDR]]],
-    gw4             => Optional[Stdlib::IP::Address::V4::Nosubnet],
-    gw6             => Optional[Stdlib::IP::Address::V6::Nosubnet],
-    nameservers     => Optional[Array[Stdlib::IP::Address::V4::Nosubnet]],
-    nameservers6    => Optional[Array[Stdlib::IP::Address::V6::Nosubnet]],
-    bond_interfaces => Optional[Array[String[1],2]],
-    vlans           => Optional[Hash[Integer[1,4096], Network::VlanInterface]],
+    addr4                 => Optional[Variant[Stdlib::IP::Address::V4::CIDR, Array[Stdlib::IP::Address::V4::CIDR]]],
+    addr6                 => Optional[Variant[Stdlib::IP::Address::V6::CIDR, Array[Stdlib::IP::Address::V6::CIDR]]],
+    gw4                   => Optional[Stdlib::IP::Address::V4::Nosubnet],
+    gw6                   => Optional[Stdlib::IP::Address::V6::Nosubnet],
+    nameservers           => Optional[Array[Stdlib::IP::Address::V4::Nosubnet]],
+    nameservers6          => Optional[Array[Stdlib::IP::Address::V6::Nosubnet]],
+    bond_interfaces       => Optional[Array[String[1], 2]],
+    vlans                 => Optional[Hash[Integer[1, 4096], Network::VlanInterface]],
+    link_local_addressing => Optional[Variant[Boolean, Enum['yes', 'no', 'ipv4', 'ipv6']]]
   }]
 ```
 
@@ -577,12 +578,12 @@ Alias of
 
 ```puppet
 Struct[{
-    addr4           => Optional[Variant[Stdlib::IP::Address::V4::CIDR, Array[Stdlib::IP::Address::V4::CIDR]]],
-    addr6           => Optional[Variant[Stdlib::IP::Address::V6::CIDR, Array[Stdlib::IP::Address::V6::CIDR]]],
-    gw4             => Optional[Stdlib::IP::Address::V4::Nosubnet],
-    gw6             => Optional[Stdlib::IP::Address::V6::Nosubnet],
-    nameservers     => Optional[Array[Stdlib::IP::Address::V4::Nosubnet]],
-    nameservers6    => Optional[Array[Stdlib::IP::Address::V6::Nosubnet]],
+    addr4                 => Optional[Variant[Stdlib::IP::Address::V4::CIDR, Array[Stdlib::IP::Address::V4::CIDR]]],
+    addr6                 => Optional[Variant[Stdlib::IP::Address::V6::CIDR, Array[Stdlib::IP::Address::V6::CIDR]]],
+    gw4                   => Optional[Stdlib::IP::Address::V4::Nosubnet],
+    gw6                   => Optional[Stdlib::IP::Address::V6::Nosubnet],
+    nameservers           => Optional[Array[Stdlib::IP::Address::V4::Nosubnet]],
+    nameservers6          => Optional[Array[Stdlib::IP::Address::V6::Nosubnet]],
+    link_local_addressing => Optional[Variant[Boolean, Enum['yes', 'no', 'ipv4', 'ipv6']]]
   }]
 ```
-
